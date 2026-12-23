@@ -129,8 +129,8 @@ let defaultOwners=[];
 function messagesFrom(tasks){const groups=new Map();for(const t of tasks.filter(t=>t.status==='Pendente'))for(const owner of t.owner.split(/\s*\/\s*/)){if(!owner||['A definir','Tripé'].includes(owner))continue;if(!groups.has(owner))groups.set(owner,[]);groups.get(owner).push(t.action+(t.note?' — '+t.note:''))}return [...groups].sort(([a],[b])=>a.localeCompare(b,'pt-BR')).map(([owner,items])=>({owner,message:'Olá, '+owner+'! Seguem suas ações pendentes da Pauta Diretoria Salvalus:\n\n'+items.map((v,i)=>(i+1)+'. '+v).join('\n')+'\n\nPor favor, atualize o andamento na pauta. Obrigado!'}))}
 function err(message){$('error').textContent=message;$('error').classList.toggle('hidden',!message)}
 // Configure com os dados PUBLICÁVEIS do projeto corporativo; jamais use service_role.
-const SUPABASE_URL='https://SEU-PROJETO.supabase.co';
-const SUPABASE_KEY='SUA_CHAVE_PUBLICAVEL';
+const SUPABASE_URL='https://qxurpgexdrucxggrenql.supabase.co';
+const SUPABASE_KEY='sb_publishable_p_mkolvUxShhErrsrBG-Wg_Xi5cqpRx';
 let session=null;
 async function saveDisabledOwners(next){const tk=await token(),r=await request('/rest/v1/salvalus_settings?id=eq.pauta',{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify({disabled_owners:next})},tk);if(!r?.length)throw Error('Acesso não autorizado.');}
 function configured(){return !SUPABASE_URL.includes('SEU-PROJETO')&&!SUPABASE_KEY.includes('SUA_CHAVE')}
